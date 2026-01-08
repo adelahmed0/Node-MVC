@@ -1,0 +1,33 @@
+<%- include('../includes/head.ejs') %>
+    <link rel="stylesheet" href="/css/cart.css">
+    </head>
+
+    <body>
+        <%- include('../includes/navigation.ejs') %>
+        <main>
+            <ul class="cart__item-list">
+                    <% products.forEach(p => { %>
+                        <li class="cart__item">
+                            <h1><%= p.productId.title %></h1>
+                            <h2>Quantity: <%= p.quantity %></h2>
+                            </li>
+                    <% }) %>
+                </ul>
+                <div class="centered">
+                    <h1>Total: <%= totalSum %></h1>
+                </div>
+                <div class="centered">
+                    <button id="order-button" class="btn">ORDER</button>
+                </div>
+                <script src="https://js.stripe.com/v3/"></script>
+                <script>
+                    const stripe = Stripe('<%= stripePublicKey %>');
+                    const orderButton = document.getElementById('order-button');
+                    orderButton.addEventListener('click', function() {
+                        stripe.redirectToCheckout({
+                            sessionId: '<%= sessionId %>'
+                        });
+                    });
+                </script>
+        </main>
+        <%- include('../includes/end.ejs') %>
