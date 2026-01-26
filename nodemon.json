@@ -1,0 +1,12 @@
+{
+  "env": {
+    "MONGO_USER": "user",
+    "MONGO_PASSWORD": "password",
+    "MONGO_DEFAULT_DATABASE": "database",
+    "PORT": "3000",
+    "STRIPE_SECRET_KEY": "secret_key",
+    "STRIPE_PUBLIC_KEY": "public_key",
+    "SENDGRID_API_KEY": "sendgrid_api_key",
+    "SESSION_SECRET": "session_secret"
+  }
+}
